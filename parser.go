@@ -108,12 +108,17 @@ process:
 				return nil, err
 			}
 
-			data.Write(buf)
+			data.Write(buf[:n])
 		}
 		part.Close()
 
+		name := part.FileName()
+		if name == "" {
+			name = part.FormName()
+		}
+
 		p := Part{
-			Name:    part.FileName(),
+			Name:    name,
 			Headers: part.Header,
 			Size:    data.Len(),
 			Content: data.Bytes(),
