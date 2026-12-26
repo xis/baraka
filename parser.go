@@ -108,7 +108,11 @@ process:
 				return nil, err
 			}
 
-			data.Write(buf)
+			if n == 0 {
+				continue
+			}
+
+			data.Write(buf[:n])
 		}
 		part.Close()
 
